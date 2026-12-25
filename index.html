@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ComplianceCraft 合规魔方 — 小红书/抖音/跨境违禁词一键质检 + 多语言高转化文案</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand">
+        <h1>Compliance<span>Craft</span> 合规魔方</h1>
+        <p>小红书 · 抖音 · Amazon · TikTok Shop 违禁词/商标风险一键质检 + 多语言高转化文案工作台</p>
+      </div>
+      <div class="badges">
+        <span class="badge ok">100% 本地纯前端运行 · 文案不上传服务器</span>
+        <span class="badge">内置 4 平台 50+ 高频红线词库</span>
+        <span class="badge">中 / EN / JP / ES 模板</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="audit">1. 违禁词合规一键质检 & 安全改写</button>
+      <button class="tab-btn" data-tab="generator">2. 多平台多语言高转化文案生成器</button>
+      <button class="tab-btn" data-tab="pro">3. Pro 行业词库 & 50套模板扩展包</button>
+    </nav>
+
+    <!-- PANEL 1: AUDIT -->
+    <section id="panel-audit" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>输入待发布笔记 / 口播稿 / 跨境 Listing</h2>
+          <div class="platform-bar" id="platformBar">
+            <label class="chip"><input type="checkbox" value="xhs" checked /> 小红书</label>
+            <label class="chip"><input type="checkbox" value="douyin" checked /> 抖音短视频</label>
+            <label class="chip"><input type="checkbox" value="amazon" checked /> Amazon 欧美</label>
+            <label class="chip"><input type="checkbox" value="tiktok_shop" checked /> TikTok Shop 跨境</label>
+          </div>
+
+          <div class="preset-row">
+            <span class="preset-label">一键体验踩坑示例：</span>
+            <button class="btn sm" data-preset="xhs_beauty">小红书护肤笔记</button>
+            <button class="btn sm" data-preset="douyin_script">抖音带货口播</button>
+            <button class="btn sm" data-preset="amazon_listing">Amazon + TTS 英文</button>
+          </div>
+
+          <textarea id="copyInput" placeholder="粘贴你的小红书种草正文、抖音口播稿或 Amazon/TikTok Shop 英文 Listing，实时标注高危违禁词、极限词、导流词和隐形侵权商标..."></textarea>
+
+          <div style="margin-top: 12px;">
+            <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:5px;">
+              自定义品牌黑名单 / 行业禁用词（每行一条，支持 <code>禁用词 => 安全替换词</code>，自动保存在本地浏览器）
+            </label>
+            <textarea id="customTerms" rows="3" placeholder="例如：&#10;竞品词A => 行业常规方案&#10;绝对静音 => 低噪柔和运行"></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="btnAutoFix">一键全部替换为安全表述</button>
+            <button class="btn success" id="btnCopyClean">复制当前安全稿</button>
+            <button class="btn" id="btnExportMd">导出 Markdown 质检报告</button>
+            <button class="btn" id="btnClear">清空</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>实时合规体检结果</h2>
+          <div class="score-box">
+            <div>
+              <div style="font-size:12px; color:var(--muted);">合规安全评分</div>
+              <div class="score-num SAFE" id="scoreNum">100</div>
+            </div>
+            <div class="score-meta" id="scoreSummary">等待输入文案...</div>
+          </div>
+
+          <h3 style="font-size:13px; color:var(--muted);">风险原文高亮预览（红=高危限流/下架，黄=中危需谨慎）</h3>
+          <div class="highlight-box" id="highlightPreview">在左侧粘贴文案或点击上方踩坑示例即可实时高亮风险词。</div>
+
+          <h3 style="font-size:13px; color:var(--muted);">命中明细 & 单条安全替换</h3>
+          <div class="finding-list" id="findingList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: GENERATOR -->
+    <section id="panel-generator" class="panel">
+      <div class="card">
+        <h2>输入一次卖点，30 秒生成 4 平台合规高转化模板（自动复检违禁词）</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label>产品中文名</label>
+            <input type="text" id="gProductZh" value="便携折叠桌面补光灯" />
+          </div>
+          <div class="field">
+            <label>Product Name (English)</label>
+            <input type="text" id="gProductEn" value="Foldable Desk Ring Light" />
+          </div>
+          <div class="field">
+            <label>目标人群（中文）</label>
+            <input type="text" id="gAudienceZh" value="居家自媒体博主 / 跨境选品拍摄党" />
+          </div>
+          <div class="field">
+            <label>Target Audience (English)</label>
+            <input type="text" id="gAudienceEn" value="home creators & remote professionals" />
+          </div>
+          <div class="field">
+            <label>核心使用痛点场景（中文）</label>
+            <input type="text" id="gScenarioZh" value="晚上桌面拍口播、商品静物补光、视频会议显暗沉" />
+          </div>
+          <div class="field">
+            <label>Key Scenario (English)</label>
+            <input type="text" id="gScenarioEn" value="late-night filming, product close-ups, and video calls" />
+          </div>
+          <div class="field">
+            <label>核心卖点（中文，用换行分隔 3 条）</label>
+            <textarea id="gBenefitsZh" rows="3">三档自然色温可调，光线柔和不刺眼
+折叠后巴掌大小，出差塞包不占地
+Type-C 充电续航持久，桌面理线更清爽</textarea>
+          </div>
+          <div class="field">
+            <label>Core Benefits (English, 3 lines)</label>
+            <textarea id="gBenefitsEn" rows="3">3 adjustable color temperatures for natural, glare-free lighting
+Pocket-friendly foldable frame built for tight desks and travel
+USB-C rechargeable battery for clean, cable-free filming</textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="btnGenerate">立即生成 4 平台合规文案</button>
+        </div>
+      </div>
+
+      <div class="tpl-grid" id="tplOutput"></div>
+    </section>
+
+    <!-- PANEL 3: PRO PACK -->
+    <section id="panel-pro" class="panel">
+      <div class="card">
+        <h2>免费版 vs Pro 完整扩展包对比</h2>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="card" style="background:#0c1326;">
+            <h3>免费基础版（当前在线体验）</h3>
+            <ul style="font-size:13px; color:var(--muted); padding-left:18px;">
+              <li>4 大平台基础红线词库（50+ 通用高频违禁词）</li>
+              <li>单条粘贴实时高亮 + 一键替换安全词</li>
+              <li>4 套通用基础文案模板</li>
+              <li>100% 本地运行，无需注册登录</li>
+            </ul>
+          </div>
+          <div class="card" style="background:#0c1326; border-color:var(--accent);">
+            <h3 style="color:var(--accent);">Pro 完整扩展包（一次买断 · 永久使用）</h3>
+            <ul style="font-size:13px; color:#e2e8f0; padding-left:18px;">
+              <li><strong>12 大垂直行业深度词库（600+ 词条）</strong>：美妆护肤、保健滋补、3C数码、母婴宠物、家居百货、知识付费/虚拟商品、服饰鞋包等</li>
+              <li><strong>Amazon 欧美高危商标避坑全表（120+ 易误用商标词）</strong></li>
+              <li><strong>50 套高转化多语言模板 + AI 改写 Prompt 库</strong>（中 / 英 / 日 / 西 / 德）</li>
+              <li><strong>离线批量质检 CLI 脚本（Node.js）</strong>：一键扫描整个 CSV / Markdown 选品文案夹</li>
+              <li><strong>免联网私有部署单页源码包</strong>：发给运营团队本地直接用</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pro-banner">
+          <div>
+            <h3>解锁 ComplianceCraft Pro 完整工具与行业词库包</h3>
+            <div style="font-size:13px; color:#cbd5e1;">一次买断，无月费订阅。含离线网页源码 + 行业词库 + 50 套多语言转化模板 + 批量质检脚本。<br />当前收款页支持 <strong>Pro 扩展包早鸟解锁</strong>（下单备注 ComplianceCraft 即可领取完整离线包，独立商品页上架后将一键切换）。</div>
+          </div>
+          <div class="pro-cta">
+            <!-- Checkout URLs: currently pointing to active early-bird checkout pages; replace with dedicated ComplianceCraft SKU URLs once listed -->
+            <a class="btn primary" style="text-align:center; text-decoration:none;" href="https://buy.polar.sh/polar_cl_BYHZDe7jsrqsuBCiXvemobTD6KFs9KTEhUoE50poThn" target="_blank" rel="noopener noreferrer" id="linkPolar">海外早鸟解锁 Polar.sh — $14.9</a>
+            <a class="btn success" style="text-align:center; text-decoration:none;" href="https://ifdian.net/a/devforge" target="_blank" rel="noopener noreferrer" id="linkAfdian">国内早鸟解锁 爱发电 — ¥29.9</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
